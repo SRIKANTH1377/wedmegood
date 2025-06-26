@@ -1,0 +1,413 @@
+ body{
+        margin: 0px;
+        padding: 0px;
+        background-color: #fbfbfb;
+    }
+    .nav1{
+        width: 100%;
+        height: 40px;
+        background-color: #B4245D;
+        color: white;
+        display: flex;
+        justify-content: space-around;
+    }
+    .nav1 p{
+        font-family: proxima-nova, sans-serif;;
+        font-size: small;
+        margin-top: 10px;
+    }
+    .logos1{
+        gap: 15px;
+        display: flex;
+        justify-content: end;
+        align-items: center;
+        flex-direction: row;
+    }
+    .logos1 p{
+        font-family: proxima-nova, sans-serif;;
+        font-size: small;
+        margin-top: 20px;
+    }
+    .logos1 img{
+        width: 20px;
+        height: 20px;
+    }
+    #placeholder{
+        height: 35px;
+        border: 0px;
+        border-radius: 10px;
+         margin-right: 5px;
+         background-color: #B4245D;
+    }
+    .nav2{
+        width: 100%;
+        height: 25%;
+        background-color: #e9337c;
+        color: white;
+        display: flex;
+        justify-content: space-around;
+    }
+    .nav2 img{
+        margin-left: 20px;
+    }
+    .unorder{
+        height: 40px;
+        display: flex;
+        justify-content: space-around;
+        margin-right: 300px;
+        font-family: proxima-nova, sans-serif;;
+        font-size: medium;
+        margin-top: 20px;
+    }
+    .logos2{
+        display: flex;
+        justify-content: center;
+        align-self: center;
+    }
+    .logos2 button{
+        width: 100px;
+        height: 35px;
+        border: 0px;
+        margin-right: 10px;
+        background-color: #B4245D;
+        color: white;
+        border-radius: 15px;
+
+    }
+    .logos2 svg{
+        background-size: cover;
+        width: 100px;
+        height: 35px;
+        background-color: #B4245D;
+        color: white;
+        border-radius: 20px;
+        margin-top: 3px;
+    }
+    #sel{
+        margin-top: 5px;
+        margin-right: 400px;
+        border-radius: 2px;
+        border: 0px;
+        width: 200px;
+        height: 30px;
+    }
+    .main{
+        background-image: url(https://image.wedmegood.com/resized/1900X/uploads/city_bg_image/9/banglore_bg.jpg);
+        width: 100%;
+        height: 500px;
+        background-size: cover;
+        color: white;
+        font-family: Arial, Helvetica, sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;            
+        background-size: cover; 
+        background-position: center;  
+        background-repeat: no-repeat;  
+        background-attachment: fixed;
+    }
+    #fin{
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        font-size: medium;
+        color: #e9337c;
+        width: 750px;
+        height: 50px;
+        border: 0px;
+    }
+    .single{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #B4245D;
+        height: 50px;
+    }
+    .footer1{
+        display: flex;
+        justify-content: space-around;
+        font-family: Arial, Helvetica, sans-serif;
+        width: 100%;
+        height: 500px;
+        margin-top: 100px;
+        margin-bottom: 40px;
+        background-color: white;
+    }   
+    .get{
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .footer2{
+        background-color: white;
+        display: flex;
+        justify-content: space-around;
+        margin-top: 40px;
+    }
+    .footer2 b{
+        margin-left: 40px;
+    }
+    .footer3{
+        display: flex;
+        justify-content: space-around;
+        background-color: aliceblue;
+    }
+    .con button{
+        background-color: #E72E77;
+    }
+    .button :hover{
+        background-color: #3498DB;
+    }
+    #products img{
+        width: 100%;
+        height: 200px;
+        border-radius: 3px;
+        /* transition: transform 2s ease; */
+         transition: transform 0.5s ease-in-out, box-shadow 0.3s ease-in-out;
+        
+        }
+    #products img:hover{
+         transform: scale(1.1);
+         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+         /* transform: rotateX(360deg); */
+         /* transform: rotateY(180deg); */
+        }
+    #products{
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        align-content: center;
+        flex-wrap: wrap;
+        
+    }
+    .ram{
+         overflow: hidden;
+         position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        margin: 20px;
+        box-shadow: 5px 5px 5px grey;
+    }
+    .hotel{
+        display: flex;
+        justify-content: space-between;
+    }
+    .capacity{
+        display: flex;
+        justify-content: space-between;
+    }
+    .plate{
+        display: flex;
+        justify-content: space-between;
+    }
+   
+    .btn{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 250px;
+        height: 40px;
+        box-shadow: 5px 5px 5px grey;
+    }
+    #popular{
+        display: flex;
+        flex-wrap: wrap;
+        margin-left: 23px;
+        border: none;
+    }
+    #popular img{
+        border: 0px;
+        object-fit: cover;
+        width: 100%;
+        height: 250px;
+        border-radius: 0px;
+         transition: transform 0.6s ease-in-out;
+    }
+      #popular img:hover{
+          transform: scale(1.09);
+         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+    .sri{
+        margin: 22px;
+        overflow: hidden;
+        box-shadow: 5px 5px 5px grey;
+    }
+    .card-img-top{
+        border-radius: 10px;
+        object-fit: cover;
+    }
+      
+    #wedding img{
+        width: 200px;
+        height: 148px;
+        object-fit: cover;
+        border-radius: 50;
+        border-top-left-radius: 20px;
+        border-bottom-left-radius: 20px;
+
+    }
+    #wedding{
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .cat{
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+        height: 150px;
+        margin: 67px;
+    }
+    .wmg{
+        display: flex;
+        justify-content: space-around;
+        gap: 50px;
+        margin: 40px;
+        overflow: hidden;
+        position: relative;
+    }
+
+.inhouse{
+    display: flex;
+    border: none;
+     overflow: hidden;
+    position: relative;
+}
+.inhouse img{
+   
+    border-radius: 5px;
+    transition: transform 0.5s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+.inhouse :hover{
+    transform: scale(1.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); 
+}
+.services{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.real{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        gap: 50px;
+        margin: 20px;
+         transition: transform 0.6s;
+  transform-style: preserve-3d;
+    }
+    .pic{
+        box-shadow: 5px 5px 5px grey;
+        border-radius: 10px;
+        width: 400px;
+        height: 350px;
+    }
+    .pic img:hover{
+          transform: rotateY(180deg);
+    }
+    .gallery{
+         display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        gap: 50px;
+        margin: 20px;
+        position: relative;
+        overflow: hidden;
+    }
+    .gallery :hover{
+         transform: scale(1.05);
+            border-radius: 10px;
+    }
+    .gallery img{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        object-fit: cover;
+        width: 100%;
+        height: 250px;
+        transition: transform 1s ease;
+    }
+    .look{
+        border: none;
+        object-fit: cover;
+    }
+    .cate{
+        display: flex;
+        justify-content: center;
+    }
+    .featured{
+         display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        gap: 50px;
+        margin: 20px;
+       
+    }
+      .featured :hover img{
+         transform: scale(1.2);
+      }
+    .feat{
+        object-fit: cover;
+        box-shadow: 5px 5px 5px grey;
+        border-radius: 10px;
+        width: 100%;
+        height: 100%;
+         overflow: hidden;
+        position: relative;
+    }
+    .feat img{
+          transition: transform 1s ease;
+        width: 400px;
+        height:200px;
+    }
+    .latest{
+          display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        gap: 50px;
+        margin: 20px;
+        position: relative;
+        overflow: hidden;
+    }
+    .latest img{
+          transition: transform 0.6s ease;
+    }
+     .latest :hover img{
+          transform: scale(1.2);
+     }
+    .late{
+         position: relative;
+        overflow: hidden;
+         object-fit: cover;
+        border-radius: 10px;
+        width: 100%;
+        height: 350px;
+    }
+     .late img{
+         width: 400px;
+        height:200px;
+     }
+     .paragraph{
+        font-size: small;
+     }
+     .bylocality{
+        display: none;
+     }
+     .bytype{
+        display: none;
+     }
+     .venues:hover .bytype {
+        display: block;
+        position: absolute;
+        background-color: white;
+        color: black;
+        padding: 10px;
+        display: flex;
+
+     }
+      .venues:hover .bylocality{
+        display: block;
+        padding: 20px;
+      }

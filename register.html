@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  body {
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 400px;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+    padding: 30px 25px;
+  }
+
+  .box h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .divs {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  label {
+    color: #fff;
+    margin-bottom: 5px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255, 255, 255, 0.8);
+    font-size: 15px;
+    transition: all 0.3s ease;
+  }
+
+  input:focus {
+    outline: none;
+    background: #fff;
+    box-shadow: 0 0 0 2px #fda085;
+  }
+
+  button[type="submit"] {
+    padding: 12px;
+    background-color: #fff;
+    color: #f76b1c;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+
+  button:hover {
+    background-color: #f76b1c;
+    color: #fff;
+  }
+
+  span {
+    text-align: center;
+    color: #fff;
+    font-size: 14px;
+  }
+
+  a {
+    color: #fff;
+    font-weight: 500;
+    text-decoration: underline;
+  }
+
+  a:hover {
+    color: #fdd835;
+  }
+
+  @media screen and (max-width: 480px) {
+    .container {
+      padding: 20px 15px;
+    }
+  }
+</style>
+
+</head>
+<body>
+
+    <div class="container">
+      <div class="box">
+        <h2>WedMeGood</h2>
+        <form id="forms">
+          <div class="divs">
+            <label for="name">Username:</label>
+            <input type="text" placeholder="username" id="name" />
+          </div>
+          <div class="divs">
+            <label for="mail">Email:</label>
+            <input type="email" placeholder="Email" id="mail" />
+          </div>
+          <div class="divs">
+            <label for="password">Password:</label>
+            <input type="password" placeholder="password" id="password" />
+          </div>
+          <div class="divs">
+            <label for="password2">Confirm Password:</label>
+            <input type="password" placeholder="password" id="password2" />
+          </div>
+          <div class="divs">
+            <button type="submit" value="submit" id="btn" >Create Account</button>
+          </div>
+          <div class="divs">
+            <span> Already have an Account ? <a href="login.html" >Log in</a></span>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      let store = [];
+      if(localStorage.getItem("login")==null){
+        store=[];
+
+      }else{
+        store=JSON.parse(localStorage.getItem("login"))
+      }
+
+     
+      document.getElementById("forms").addEventListener("submit", submitData);
+      function submitData(e) {
+        e.preventDefault();
+
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("mail").value;
+        let password = document.getElementById("password").value;
+        let repass = document.getElementById("password2").value;
+
+         let nameRegex = /^[a-zA-Z\s]{2,30}$/; 
+  let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; 
+  let passwordRegex = /^[a-zA-Z0-9\s]{2,30}$/; 
+ 
+
+  
+  if (!nameRegex.test(name)) {
+    alert("Please enter a valid name (only letters, 2-30 characters).");
+    return;
+  }
+
+  if (!emailRegex.test(email)) {
+    alert("Please enter a valid email address.");
+    return;
+  }
+
+  if (!passwordRegex.test(password)) {
+    alert("Password must be at least 6 characters long and contain at least one letter and one number.");
+    return;
+  }
+
+  if (password !== repass) {
+    alert("Passwords do not match.");
+    return;
+  }
+        let obj = {
+          name: name,
+          email: email,
+          password: password,
+          confirm: repass,
+        };
+        store.push(obj);
+        localStorage.setItem("login", JSON.stringify(store));
+        alert("success");
+        window.location.href="login.html"
+      }
+    </script>
+</body>
+</html>

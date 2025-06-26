@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+  body {
+      margin: 0;
+      padding: 0;
+      background-color: #f0f2f5;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 360px; 
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    .rating {
+      color: #e74c3c;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .card-text {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 12px;
+    }
+
+    .info-group {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .btn-primary {
+      display: block;
+      width: 90%;
+      padding: 10px;
+      background: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: #0056b3;
+    }
+
+</style>
+<body>
+    <div class="page" id="page">
+
+    </div>
+    <script>
+        let allData =[
+        {
+          "Hotel_id":1,
+          "Hotelname": "Novotel Grand",
+          "Location": "Hyderabad",
+          "Nonvegperplate": 2200,
+          "Vegperplate": 3200,
+          "Capacity": "300+",
+          "Noofrooms": "180+",
+          "Rating": 5,
+          "Image": "https://image.wedmegood.com/resized/450X/uploads/member/591203/1558691543_exterior_high_res_client_opt4_Low_res.jpg"
+        },
+        {
+           "Hotel_id":2,
+          "Hotelname": "The Park",
+          "Location": "Chennai",
+          "Nonvegperplate": 2400,
+          "Vegperplate": 3500,
+          "Capacity": "400+",
+          "Noofrooms": "220+",
+          "Rating": 4,
+          "Image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1d/77/8c/fc/the-park-chennai-facade.jpg?w=900&h=500&s=1"
+        },
+        {
+           "Hotel_id":3,
+          "Hotelname": "Radisson Blu",
+          "Location": "Mumbai",
+          "Nonvegperplate": 2000,
+          "Vegperplate": 2800,
+          "Capacity": "500+",
+          "Noofrooms": "250+",
+          "Rating": 4.5,
+          "Image": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/461631279.jpg?k=96cbdec93824d11d6c273f4ebc48d08121bc64c07697ecd3dd9f2ded3e5bd175&o=&hp=1"
+        },
+        {
+           "Hotel_id":4,
+          "Hotelname": "Taj Mahal Palace",
+          "Location": "Mumbai",
+          "Nonvegperplate": 3500,
+          "Vegperplate": 4500,
+          "Capacity": "800+",
+          "Noofrooms": "300+",
+          "Rating": 5,
+          "Image": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/103705059.jpg?k=9e078265b31ad1815a573da8ed2a665f863e3925e1efd730df703421868a2ada&o=&hp=1"
+        },
+        {
+           "Hotel_id":5,
+          "Hotelname": "Leela Palace",
+          "Location": "Delhi",
+          "Nonvegperplate": 2800,
+          "Vegperplate": 3800,
+          "Capacity": "600+",
+          "Noofrooms": "180+",
+          "Rating": 4.7,
+          "Image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/1f/25/b1/exterior-day.jpg?w=900&h=500&s=1"
+        },
+        {
+           "Hotel_id":6,
+          "Hotelname": "JW Marriott",
+          "Location": "Bangalore",
+          "Nonvegperplate": 3000,
+          "Vegperplate": 4000,
+          "Capacity": "700+",
+          "Noofrooms": "250+",
+          "Rating": 4.6,
+          "Image": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/629548962.jpg?k=d0365bfecf3dfd03e02ce81bfe0d825fb0b48ec6785a873e827e4f87ccedf758&o=&hp=1"
+        },
+        {
+           "Hotel_id":7,
+          "Hotelname": "The Oberoi",
+          "Location": "Delhi",
+          "Nonvegperplate": 3500,
+          "Vegperplate": 4500,
+          "Capacity": "500+",
+          "Noofrooms": "220+",
+          "Rating": 5,
+          "Image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2c/26/65/7d/the-oberoi-new-delhi.jpg?w=900&h=500&s=1"
+        },
+        {
+           "Hotel_id":8,
+          "Hotelname": "Sheraton Grand",
+          "Location": "Pune",
+          "Nonvegperplate": 2300,
+          "Vegperplate": 3100,
+          "Capacity": "350+",
+          "Noofrooms": "180+",
+          "Rating": 4.4,
+          "Image": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/625093987.jpg?k=3ca3ae95b7cc887628c876098f244ec83fb8a49dd019fd1ad33c51ae434bed29&o=&hp=1"
+        },
+        {
+           "Hotel_id":9,
+          "Hotelname": "Hyatt Regency",
+          "Location": "Goa",
+          "Nonvegperplate": 2600,
+          "Vegperplate": 3500,
+          "Capacity": "400+",
+          "Noofrooms": "220+",
+          "Rating": 4.3,
+          "Image": "https://assets.hyatt.com/content/dam/hyatt/hyattdam/images/2015/04/27/1126/Grand-Hyatt-Goa-P348-Aerial-Overview-Outdoor-Pool.jpg/Grand-Hyatt-Goa-P348-Aerial-Overview-Outdoor-Pool.4x3.jpg"
+        },
+        {
+           "Hotel_id":10,
+          "Hotelname": "The Lalit",
+          "Location": "Kolkata",
+          "Nonvegperplate": 2200,
+          "Vegperplate": 3000,
+          "Capacity": "450+",
+          "Noofrooms": "210+",
+          "Rating": 4.8,
+          "Image": "https://pix10.agoda.net/hotelImages/566696/0/baa3fc32b771d7cefdd0742d67cc91af.jpg?ca=7&ce=1&s=414x232"
+        },
+        {
+           "Hotel_id":11,
+          "Hotelname": "The Westin",
+          "Location": "Mumbai",
+          "Nonvegperplate": 2800,
+          "Vegperplate": 3800,
+          "Capacity": "600+",
+          "Noofrooms": "260+",
+          "Rating": 4.6,
+          "Image": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/508884853.jpg?k=4532678a72490893293645db9c61e3cfdeb4f1b2fc571fb5159991a543036fe4&o=&hp=1"
+        },
+        {
+           "Hotel_id":12,
+          "Hotelname": "ITC Maurya",
+          "Location": "Delhi",
+          "Nonvegperplate": 2700,
+          "Vegperplate": 3500,
+          "Capacity": "500+",
+          "Noofrooms": "300+",
+          "Rating": 4.7,
+          "Image": "https://www.itchotels.com/content/dam/itchotels/in/umbrella/itc/hotels/itcmaurya-new-delhi/images/overview-landing-page/headmast/desktop/exterior-night.png"
+        },
+        {
+           "Hotel_id":13,
+          "Hotelname": "Ritz-Carlton",
+          "Location": "Bangalore",
+          "Nonvegperplate": 3500,
+          "Vegperplate": 4500,
+          "Capacity": "600+",
+          "Noofrooms": "250+",
+          "Rating": 5,
+          "Image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVr47EpEHSZ3-k5gJ-3YxHcNUqIURC9e7JcA&s"
+        },
+        {
+           "Hotel_id":14,
+          "Hotelname": "Holiday Inn",
+          "Location": "Hyderabad",
+          "Nonvegperplate": 1900,
+          "Vegperplate": 2700,
+          "Capacity": "350+",
+          "Noofrooms": "200+",
+          "Rating": 4.2,
+          "Image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSomy0F42M5nyqyNPfpgoR_uScsqBpJM3aDtg&s"
+        },
+        {
+           "Hotel_id":15,
+          "Hotelname": "The Trident",
+          "Location": "Chennai",
+          "Nonvegperplate": 2400,
+          "Vegperplate": 3200,
+          "Capacity": "450+",
+          "Noofrooms": "220+",
+          "Rating": 4.5,
+          "Image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4pqVC1S13nUwj3PRyYpdwzS8d-iBVLmS2ZQ&s"
+        },
+        {
+           "Hotel_id":16,
+          "Hotelname": "Marriott",
+          "Location": "Goa",
+          "Nonvegperplate": 2200,
+          "Vegperplate": 3000,
+          "Capacity": "400+",
+          "Noofrooms": "180+",
+          "Rating": 4.4,
+          "Image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNG-cIRlkv3gQbgsX7SaYkDYyrmbsbG0CLtw&s"
+        },
+        {
+           "Hotel_id":17,
+          "Hotelname": "The Gateway Hotel",
+          "Location": "Mumbai",
+          "Nonvegperplate": 2600,
+          "Vegperplate": 3400,
+          "Capacity": "600+",
+          "Noofrooms": "240+",
+          "Rating": 4.3,
+          "Image": "https://cf.bstatic.com/xdata/images/hotel/max500/327796539.jpg?k=953e3389c8455d3b671f1b2a03a691a882a2231ab3b8cba2e297743cf0cc2a98&o=&hp=1"
+        },
+        {
+           "Hotel_id":18,
+          "Hotelname": "Pondicherry Beach Resort",
+          "Location": "Pondicherry",
+          "Nonvegperplate": 1800,
+          "Vegperplate": 2400,
+          "Capacity": "350+",
+          "Noofrooms": "150+",
+          "Rating": 4.1,
+          "Image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/b7/4e/56/photo0jpg.jpg?w=900&h=500&s=1"
+        },
+        {
+           "Hotel_id":19,
+          "Hotelname": "Crowne Plaza",
+          "Location": "Chennai",
+          "Nonvegperplate": 2000,
+          "Vegperplate": 2800,
+          "Capacity": "450+",
+          "Noofrooms": "200+",
+          "Rating": 4.2,
+          "Image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEi7xYIrqZBFTe-cyPwlWSk7ZAobRUhL_Xgg&s"
+        },
+        {
+           "Hotel_id":20,
+          "Hotelname": "Le Meridien",
+          "Location": "Bangalore",
+          "Nonvegperplate": 2500,
+          "Vegperplate": 3300,
+          "Capacity": "500+",
+          "Noofrooms": "220+",
+          "Rating": 4.5,
+          "Image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5c_pzJTCh3zwzp3rxCAPYY3Hfkl5nyt8ouA&s"
+        }
+      
+]
+      let hotel = localStorage.getItem("productdetails");
+
+// Find the hotel data from allData using the correct return in .find()
+let hoteldata = allData.find((item) => item.Hotel_id == hotel);
+
+// Check if hoteldata exists to avoid runtime errors
+if (hoteldata) {
+    document.getElementById("page").innerHTML = `
+    <div class="card ram" style="width: 18rem;">
+        <img src="${hoteldata.Image}" class="card-img-top" alt="...">
+        <div class="card-body">
+            <div class="hotel">
+                <h5 class="card-title">
+                    ${hoteldata.Hotelname.length > 20 ? hoteldata.Hotelname.slice(0, 20) + "..." : hoteldata.Hotelname}
+                </h5>
+                <p class="rating text-danger">⭐ Rating : (${hoteldata.Rating})</p>
+            </div>
+            <p class="card-text">${hoteldata.Location}</p>
+            <div class="capacity">
+                <p class="capacity">Capacity: ${hoteldata.Capacity}</p>
+                <p class="noofrooms">No of rooms: ${hoteldata.Noofrooms}</p>
+            </div>
+            <div class="plate">
+                <p class="nonveg">Non-veg: ${hoteldata.Nonvegperplate}</p>
+                <p class="veg">Veg: ${hoteldata.Vegperplate}</p>
+            </div>
+              <a href="#" class="btn btn-primary">Cancel</a>
+        </div>
+    </div>`;
+} else {
+    document.getElementById("page").innerHTML = `<p>Hotel details not found.</p>`;
+} 
+   </script>
+</body>
+</html>
